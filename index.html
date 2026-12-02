@@ -161,12 +161,8 @@ body.light .fg input,body.light .fg select,body.light .fg textarea{color-scheme:
 .save-indicator.show{opacity:1}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:11px 18px;border-radius:12px;font-size:.86rem;box-shadow:var(--shadow);display:none;z-index:400;text-align:center}
 .toast.show{display:block;animation:toastIn .3s ease}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
-.modal-overlay.open{display:flex}
-.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow);animation:mIn .3s var(--ease)}
 .modal-close{background:var(--bg3);border:1px solid var(--border);color:var(--text2);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.8rem;flex-shrink:0}
 .modal-close:hover{border-color:var(--red);color:var(--red)}
-@media(min-width:700px){.modal-overlay{align-items:center}.modal{border-radius:20px}}
 
 /* ── ACESSIBILIDADE ── */
 .cfg-home-btn{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);display:grid;place-items:center;font-size:1.1rem;cursor:pointer;z-index:50;transition:border-color .2s}
@@ -259,9 +255,6 @@ body.light .fg input,body.light .fg select,body.light .fg textarea{color-scheme:
 .et-tag{background:rgba(45,212,170,.1);color:var(--teal);border-radius:50px;padding:3px 10px;font-size:.7rem;font-weight:500;border:1px solid rgba(45,212,170,.22)}
 .et-choose-btn{min-height:42px;background:linear-gradient(135deg,var(--tc,#5b9cf6),var(--tc2,#2dd4aa));color:#070d1a;border:1px solid transparent;padding:9px 10px;border-radius:50px;font-size:.83rem;font-weight:600;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .2s;margin-top:auto}
 .et-choose-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(45,212,170,.26)}
-.et-btn-horario{background:transparent;border-color:var(--border2);color:var(--text2)}
-.et-btn-horario:hover{border-color:var(--blue);box-shadow:none;color:var(--text)}
-.et-btn-horario+.et-choose-btn{margin-top:0}
 .et-loading,.et-empty{grid-column:1/-1;text-align:center;padding:40px 24px;color:var(--text2);font-size:.9rem}
 .et-sec-title{grid-column:1/-1;font-size:.98rem;font-weight:700;margin:10px 4px 0;padding-top:8px;border-top:1px solid var(--border)}
 
@@ -301,7 +294,6 @@ body.light .fg input,body.light .fg select,body.light .fg textarea{color-scheme:
 /* ── ANIMAÇÕES ── */
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes toastIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-@keyframes mIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes sobe{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
 @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes anel{0%,100%{scale:1;opacity:.55}50%{scale:1.05;opacity:1}}
@@ -491,16 +483,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
     </div>
   </div>
 
-  <div class="modal-overlay" id="horario-overlay" onclick="if(event.target===this)fecharHorarioTerapeuta()">
-    <div class="modal" style="max-width:420px;padding:20px" role="dialog" aria-modal="true" aria-labelledby="horario-nome">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <h3 id="horario-nome" style="font-size:1rem;font-weight:700">Horário disponível</h3>
-        <button class="modal-close" onclick="fecharHorarioTerapeuta()">✕</button>
-      </div>
-      <div id="horario-conteudo"></div>
-    </div>
-  </div>
-
 <div id="screen-triagem" class="screen">
   <div class="triagem-header">
     <button class="back-btn" onclick="voltarDaTriagem()">←</button>
@@ -559,13 +541,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
         <div class="fg"><label for="a-auxilio">Auxílios governamentais</label><select id="a-auxilio"><option value="">Selecione...</option><option value="Não">Não recebo</option><option value="Bolsa Família">Bolsa Família</option><option value="BPC">BPC/LOAS</option><option value="Outros">Outros auxílios</option></select></div>
       </div>
       </section>
-      <section class="fcard">
-      <h3 class="fst">Motivação e Expectativas</h3>
-      <div class="form-grid one">
-        <div class="fg"><label for="a-motivacao">O que motivou você a buscar ajuda agora?</label><textarea id="a-motivacao" placeholder="Conte o que te trouxe até aqui..."></textarea></div>
-        <div class="fg"><label for="a-expectativa">Quais são suas expectativas para o processo terapêutico?</label><textarea id="a-expectativa" placeholder="O que você espera alcançar?"></textarea></div>
-      </div>
-      </section>
     </div>
 
     <!-- INFANTIL -->
@@ -621,13 +596,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
         <div class="fg"><label for="i-auxilio">Auxílios governamentais</label><select id="i-auxilio"><option value="">Selecione...</option><option value="Não">Não recebo</option><option value="Bolsa Família">Bolsa Família</option><option value="BPC">BPC/LOAS</option><option value="Outros">Outros auxílios</option></select></div>
       </div>
       </section>
-      <section class="fcard">
-      <h3 class="fst">Motivação e Expectativas</h3>
-      <div class="form-grid one">
-        <div class="fg"><label for="i-motivacao">O que motivou a busca por atendimento agora?</label><textarea id="i-motivacao"></textarea></div>
-        <div class="fg"><label for="i-expectativa">Expectativas para o processo terapêutico</label><textarea id="i-expectativa"></textarea></div>
-      </div>
-      </section>
     </div>
 
     <!-- CASAL -->
@@ -666,10 +634,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
       </div>
       </section>
       <section class="fcard">
-      <h3 class="fst">Motivo da Busca Terapêutica</h3>
-      <div class="form-grid one"><div class="fg"><label for="c-motivacao">O que motivou vocês a procurarem terapia neste momento?</label><textarea id="c-motivacao" placeholder="Descreva a situação..."></textarea></div></div>
-      </section>
-      <section class="fcard">
       <h3 class="fst">Principais conflitos <span>Selecione os que se aplicam</span></h3>
       <div class="checkbox-group" id="c-conflitos">
         <label class="checkbox-item"><input type="checkbox" value="Comunicação"> Comunicação</label>
@@ -700,8 +664,7 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
       <div class="form-grid one"><div class="fg"><label for="c-conexao">Como avaliam a conexão emocional do casal hoje?</label><select id="c-conexao"><option value="">Selecione...</option><option>Muito boa</option><option>Boa</option><option>Regular</option><option>Fraca</option><option>Muito fraca</option></select></div></div>
       </section>
       <section class="fcard">
-      <h3 class="fst">Expectativas com a Terapia</h3>
-      <div class="form-grid one"><div class="fg"><label for="c-expectativas">O que vocês esperam alcançar com o processo terapêutico?</label><textarea id="c-expectativas" placeholder="Descreva as expectativas do casal..."></textarea></div></div>
+      <h3 class="fst">Dedicação à Terapia</h3>
       <div class="form-grid">
         <div class="fg"><label for="c-ded-p1">Disposição de dedicação — Pessoa 1 (0 a 10)</label><input id="c-ded-p1" type="number" min="0" max="10" placeholder="Ex: 8"></div>
         <div class="fg"><label for="c-ded-p2">Disposição de dedicação — Pessoa 2 (0 a 10)</label><input id="c-ded-p2" type="number" min="0" max="10" placeholder="Ex: 7"></div>
@@ -891,7 +854,7 @@ function maskPhone(el){let v=el.value.replace(/\D/g,'').slice(0,11);if(v.length<
 function maskCPF(el){let v=el.value.replace(/\D/g,'').slice(0,11);v=v.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2');el.value=v;}
 
 // ══ VALIDAÇÃO ══
-function validateForm(tipo){document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));document.querySelectorAll('.field-error-group').forEach(el=>el.classList.remove('field-error-group'));let errors=[];const req=id=>{if(!gv(id)){markErr(id);errors.push(id);}};if(tipo==='adulto'){['a-nome','a-sobrenome','a-nasc','a-cpf','a-tel','a-email','a-sexo','a-ecivil','a-estado','a-cidade','a-queixa','a-terapia','a-med','a-religiao','a-renda','a-auxilio','a-motivacao','a-expectativa'].forEach(req);if(!document.querySelectorAll('#a-sintomas input:checked').length){document.getElementById('a-sintomas').classList.add('field-error-group');errors.push('s');}}else{['i-nome','i-sobrenome','i-nasc','i-sexo','i-escola','i-reside','i-estado','i-cidade','i-resp','i-resp-sobrenome','i-parent','i-tel','i-email','i-queixa','i-hist','i-religiao','i-renda','i-auxilio','i-motivacao','i-expectativa'].forEach(req);if(!document.querySelectorAll('#i-sintomas input:checked').length){document.getElementById('i-sintomas').classList.add('field-error-group');errors.push('s');}}return errors;}
+function validateForm(tipo){document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));document.querySelectorAll('.field-error-group').forEach(el=>el.classList.remove('field-error-group'));let errors=[];const req=id=>{if(!gv(id)){markErr(id);errors.push(id);}};if(tipo==='adulto'){['a-nome','a-sobrenome','a-nasc','a-cpf','a-tel','a-email','a-sexo','a-ecivil','a-estado','a-cidade','a-queixa','a-terapia','a-med','a-religiao','a-renda','a-auxilio'].forEach(req);if(!document.querySelectorAll('#a-sintomas input:checked').length){document.getElementById('a-sintomas').classList.add('field-error-group');errors.push('s');}}else{['i-nome','i-sobrenome','i-nasc','i-sexo','i-escola','i-reside','i-estado','i-cidade','i-resp','i-resp-sobrenome','i-parent','i-tel','i-email','i-queixa','i-hist','i-religiao','i-renda','i-auxilio'].forEach(req);if(!document.querySelectorAll('#i-sintomas input:checked').length){document.getElementById('i-sintomas').classList.add('field-error-group');errors.push('s');}}return errors;}
 function getSintomas(cid){return Array.from(document.querySelectorAll('#'+cid+' input:checked')).map(c=>c.value);}
 
 // ══ SUBMIT ══
@@ -1030,11 +993,9 @@ function criarCardTerapeuta(t){
     +'<div class="et-info"><h4>'+(t.iconeAbordagem?t.iconeAbordagem+' ':'')+nomeExibido+'</h4><p>'+(t.esp||t.formacao||'Terapeuta')+'</p></div>'
     +(t.bio?'<div class="et-bio">'+t.bio+'</div><button class="et-bio-toggle" style="display:none">Ver mais</button>':'')
     +(tags?'<div class="et-tags">'+tags+'</div>':'')
-    +'<button class="et-choose-btn et-btn-horario">🗓 Horário disponível</button>'
     +'<button class="et-choose-btn">Escolher este terapeuta ›</button>'
     +'</div>';
-  div.querySelector('.et-btn-horario').onclick=(e)=>{e.stopPropagation();abrirHorarioTerapeuta(t,nomeExibido);};
-  div.querySelector('.et-choose-btn:not(.et-btn-horario)').onclick=(e)=>{e.stopPropagation();confirmarEscolhaTerapeuta(t.id,nomeExibido);};
+  div.querySelector('.et-choose-btn').onclick=(e)=>{e.stopPropagation();confirmarEscolhaTerapeuta(t.id,nomeExibido);};
   const toggleBtn=div.querySelector('.et-bio-toggle');
   if(toggleBtn){
     toggleBtn.onclick=(e)=>{
@@ -1162,27 +1123,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(searchInput) searchInput.addEventListener('input',renderTerapeutas);
 });
 
-function abrirHorarioTerapeuta(t,nomeExibido){
-  document.getElementById('horario-nome').textContent='🗓 Horário de '+(nomeExibido||t.nome);
-  const wd=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-  const disp=parseDisp(t.disponibilidade);
-  const diasAtivos=Object.entries(disp).filter(([d,s])=>Array.isArray(s)&&s.length>0).sort((a,b)=>+a[0]-+b[0]);
-  const conteudo=document.getElementById('horario-conteudo');
-  conteudo.innerHTML=diasAtivos.length
-    ?'<div style="display:flex;flex-direction:column;gap:10px">'
-      +diasAtivos.map(([d,slots])=>'<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">'
-        +'<span style="font-size:.78rem;font-weight:700;color:var(--text);min-width:70px;flex-shrink:0">'+wd[+d]+'</span>'
-        +'<div style="display:flex;flex-wrap:wrap;gap:5px">'
-        +slots.map(s=>'<span style="font-size:.72rem;padding:3px 10px;border-radius:50px;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);color:var(--blue)">'+s.ini+'–'+s.fim+'</span>').join('')
-        +'</div></div>').join('')
-      +(t.disp_obs?'<div style="margin-top:10px;font-size:.74rem;color:var(--text3);font-style:italic">'+t.disp_obs+'</div>':'')
-      +'</div>'
-    :'<div style="padding:10px 0;font-size:.8rem;color:var(--text3)">Sem disponibilidade cadastrada no momento.</div>';
-  document.getElementById('horario-overlay').classList.add('open');
-}
-function fecharHorarioTerapeuta(){
-  document.getElementById('horario-overlay').classList.remove('open');
-}
 function selecionarTerapeutaCard(id,nome){
   document.querySelectorAll('.et-card').forEach(c=>c.classList.remove('selected'));
   document.querySelectorAll('.et-card[data-tid="'+id+'"]').forEach(c=>c.classList.add('selected'));
@@ -1191,7 +1131,7 @@ function selecionarTerapeutaCard(id,nome){
 
 
 // ══ TRIAGEM: recomendação de terapeuta (usa triagem.js) ══
-const _CASAL_REQ=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-motivacao','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-expectativas','c-ded-p1','c-ded-p2'];
+const _CASAL_REQ=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-ded-p1','c-ded-p2'];
 function _validarAntesDeEscolher(){
   const banner=document.getElementById('form-error-banner');
   document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));
@@ -1203,7 +1143,7 @@ function _validarAntesDeEscolher(){
 }
 function _montarFichaParaTriagem(){
   if(currentTipo==='casal'){
-    return {queixa:gv('c-motivacao'),expectativas:gv('c-expectativas'),outroConflito:gv('c-conflito-outro'),
+    return {queixa:'',expectativas:'',outroConflito:gv('c-conflito-outro'),
       conflitos:Array.from(document.querySelectorAll('#c-conflitos input:checked')).map(c=>c.value),sintomas:[],categoria:'Atendimento de casal'};
   }
   const p=currentTipo==='adulto'?'a-':'i-';
@@ -1263,12 +1203,12 @@ async function submitTriagem(){
 async function _enviarFicha(){
   const banner=document.getElementById('form-error-banner'),btn=document.getElementById('submit-triagem-btn');
   if(currentTipo==='casal'){
-    const req=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-motivacao','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-expectativas','c-ded-p1','c-ded-p2'];
+    const req=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-ded-p1','c-ded-p2'];
     document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));let hasErr=false;req.forEach(id=>{if(!gv(id)){markErr(id);hasErr=true;}});
     if(hasErr){banner.style.display='block';document.querySelector('.field-error')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
     banner.style.display='none';btn.disabled=true;btn.textContent='Enviando...';
     const conflitos=Array.from(document.querySelectorAll('#c-conflitos input:checked')).map(c=>c.value);
-    const data={p1_nome:nomeCompleto('c-p1-nome','c-p1-sobrenome'),p1_idade:gv('c-p1-idade'),p1_profissao:gv('c-p1-profissao'),p1_telefone:gv('c-p1-tel'),p1_religiao:gv('c-p1-religiao'),p1_ecivil:gv('c-p1-ecivil'),p2_nome:nomeCompleto('c-p2-nome','c-p2-sobrenome'),p2_idade:gv('c-p2-idade'),p2_profissao:gv('c-p2-profissao'),p2_telefone:gv('c-p2-tel'),p2_religiao:gv('c-p2-religiao'),p2_ecivil:gv('c-p2-ecivil'),tempo_juntos:gv('c-tempo'),estado:gv('c-estado'),cidade:gv('c-cidade'),filhos:gv('c-filhos'),motivacao:gv('c-motivacao'),conflitos:JSON.stringify(conflitos),conflito_outro:gv('c-conflito-outro'),ansiedade:gv('c-ansiedade'),depressao:gv('c-depressao'),crises_emocionais:gv('c-crises'),terapia_anterior:gv('c-terapia'),conexao_emocional:gv('c-conexao'),expectativas:gv('c-expectativas'),dedicacao_p1:gv('c-ded-p1'),dedicacao_p2:gv('c-ded-p2'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,therapistId:selectedTherapistId};
+    const data={p1_nome:nomeCompleto('c-p1-nome','c-p1-sobrenome'),p1_idade:gv('c-p1-idade'),p1_profissao:gv('c-p1-profissao'),p1_telefone:gv('c-p1-tel'),p1_religiao:gv('c-p1-religiao'),p1_ecivil:gv('c-p1-ecivil'),p2_nome:nomeCompleto('c-p2-nome','c-p2-sobrenome'),p2_idade:gv('c-p2-idade'),p2_profissao:gv('c-p2-profissao'),p2_telefone:gv('c-p2-tel'),p2_religiao:gv('c-p2-religiao'),p2_ecivil:gv('c-p2-ecivil'),tempo_juntos:gv('c-tempo'),estado:gv('c-estado'),cidade:gv('c-cidade'),filhos:gv('c-filhos'),motivacao:'',conflitos:JSON.stringify(conflitos),conflito_outro:gv('c-conflito-outro'),ansiedade:gv('c-ansiedade'),depressao:gv('c-depressao'),crises_emocionais:gv('c-crises'),terapia_anterior:gv('c-terapia'),conexao_emocional:gv('c-conexao'),expectativas:'',dedicacao_p1:gv('c-ded-p1'),dedicacao_p2:gv('c-ded-p2'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,therapistId:selectedTherapistId};
     if(selectedHorarioLabel)data.horarioPreferido=selectedHorarioLabel;
     const{data:res,error}=await db.from('fichas_casal').insert(data).select().single();
     btn.disabled=false;btn.textContent='Enviar Ficha de Triagem';
@@ -1282,8 +1222,8 @@ async function _enviarFicha(){
   if(errors.length){banner.style.display='block';document.querySelector('.field-error,.field-error-group')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
   banner.style.display='none';btn.disabled=true;btn.textContent='Enviando...';
   let d;
-  if(currentTipo==='adulto'){d={tipo:'Adulto',nome:nomeCompleto('a-nome','a-sobrenome'),nasc:gv('a-nasc'),cpf:gv('a-cpf'),tel:gv('a-tel'),email:gv('a-email'),sexo:gv('a-sexo'),ecivil:gv('a-ecivil'),estado:gv('a-estado'),cidade:gv('a-cidade'),queixa:gv('a-queixa'),terapia:gv('a-terapia'),med:gv('a-med'),sintomas:JSON.stringify(getSintomas('a-sintomas')),religiao:gv('a-religiao'),renda:gv('a-renda'),auxilio:gv('a-auxilio'),motivacao:gv('a-motivacao'),expectativa:gv('a-expectativa'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
-  else{d={tipo:'Infantil',nome:nomeCompleto('i-nome','i-sobrenome'),nasc:gv('i-nasc'),sexo:gv('i-sexo'),escola:gv('i-escola'),reside:gv('i-reside'),estado:gv('i-estado'),cidade:gv('i-cidade'),resp:nomeCompleto('i-resp','i-resp-sobrenome'),parent:gv('i-parent'),tel:gv('i-tel'),email:gv('i-email'),queixa:gv('i-queixa'),hist:gv('i-hist'),sintomas:JSON.stringify(getSintomas('i-sintomas')),religiao:gv('i-religiao'),renda:gv('i-renda'),auxilio:gv('i-auxilio'),motivacao:gv('i-motivacao'),expectativa:gv('i-expectativa'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
+  if(currentTipo==='adulto'){d={tipo:'Adulto',nome:nomeCompleto('a-nome','a-sobrenome'),nasc:gv('a-nasc'),cpf:gv('a-cpf'),tel:gv('a-tel'),email:gv('a-email'),sexo:gv('a-sexo'),ecivil:gv('a-ecivil'),estado:gv('a-estado'),cidade:gv('a-cidade'),queixa:gv('a-queixa'),terapia:gv('a-terapia'),med:gv('a-med'),sintomas:JSON.stringify(getSintomas('a-sintomas')),religiao:gv('a-religiao'),renda:gv('a-renda'),auxilio:gv('a-auxilio'),motivacao:'',expectativa:'',assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
+  else{d={tipo:'Infantil',nome:nomeCompleto('i-nome','i-sobrenome'),nasc:gv('i-nasc'),sexo:gv('i-sexo'),escola:gv('i-escola'),reside:gv('i-reside'),estado:gv('i-estado'),cidade:gv('i-cidade'),resp:nomeCompleto('i-resp','i-resp-sobrenome'),parent:gv('i-parent'),tel:gv('i-tel'),email:gv('i-email'),queixa:gv('i-queixa'),hist:gv('i-hist'),sintomas:JSON.stringify(getSintomas('i-sintomas')),religiao:gv('i-religiao'),renda:gv('i-renda'),auxilio:gv('i-auxilio'),motivacao:'',expectativa:'',assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
   if(selectedHorarioLabel)d.horarioPreferido=selectedHorarioLabel;
   const{data:res,error}=await db.from('fichas_triagem').insert(d).select().single();
   btn.disabled=false;btn.textContent='Enviar Ficha de Triagem';
