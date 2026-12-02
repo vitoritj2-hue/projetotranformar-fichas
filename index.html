@@ -652,10 +652,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
       </div>
       </section>
       <section class="fcard">
-      <h3 class="fst">Motivo da Busca Terapêutica</h3>
-      <div class="form-grid one"><div class="fg"><label for="c-motivacao">O que motivou vocês a procurarem terapia neste momento?</label><textarea id="c-motivacao" placeholder="Descreva a situação..."></textarea></div></div>
-      </section>
-      <section class="fcard">
       <h3 class="fst">Principais conflitos <span>Selecione os que se aplicam</span></h3>
       <div class="checkbox-group" id="c-conflitos">
         <label class="checkbox-item"><input type="checkbox" value="Comunicação"> Comunicação</label>
@@ -686,8 +682,7 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
       <div class="form-grid one"><div class="fg"><label for="c-conexao">Como avaliam a conexão emocional do casal hoje?</label><select id="c-conexao"><option value="">Selecione...</option><option>Muito boa</option><option>Boa</option><option>Regular</option><option>Fraca</option><option>Muito fraca</option></select></div></div>
       </section>
       <section class="fcard">
-      <h3 class="fst">Expectativas com a Terapia</h3>
-      <div class="form-grid one"><div class="fg"><label for="c-expectativas">O que vocês esperam alcançar com o processo terapêutico?</label><textarea id="c-expectativas" placeholder="Descreva as expectativas do casal..."></textarea></div></div>
+      <h3 class="fst">Dedicação à Terapia</h3>
       <div class="form-grid">
         <div class="fg"><label for="c-ded-p1">Disposição de dedicação — Pessoa 1 (0 a 10)</label><input id="c-ded-p1" type="number" min="0" max="10" placeholder="Ex: 8"></div>
         <div class="fg"><label for="c-ded-p2">Disposição de dedicação — Pessoa 2 (0 a 10)</label><input id="c-ded-p2" type="number" min="0" max="10" placeholder="Ex: 7"></div>
@@ -1177,7 +1172,7 @@ function selecionarTerapeutaCard(id,nome){
 
 
 // ══ TRIAGEM: recomendação de terapeuta (usa triagem.js) ══
-const _CASAL_REQ=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-motivacao','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-expectativas','c-ded-p1','c-ded-p2'];
+const _CASAL_REQ=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-ded-p1','c-ded-p2'];
 function _validarAntesDeEscolher(){
   const banner=document.getElementById('form-error-banner');
   document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));
@@ -1189,7 +1184,7 @@ function _validarAntesDeEscolher(){
 }
 function _montarFichaParaTriagem(){
   if(currentTipo==='casal'){
-    return {queixa:gv('c-motivacao'),expectativas:gv('c-expectativas'),outroConflito:gv('c-conflito-outro'),
+    return {queixa:'',expectativas:'',outroConflito:gv('c-conflito-outro'),
       conflitos:Array.from(document.querySelectorAll('#c-conflitos input:checked')).map(c=>c.value),sintomas:[],categoria:'Atendimento de casal'};
   }
   const p=currentTipo==='adulto'?'a-':'i-';
@@ -1249,12 +1244,12 @@ async function submitTriagem(){
 async function _enviarFicha(){
   const banner=document.getElementById('form-error-banner'),btn=document.getElementById('submit-triagem-btn');
   if(currentTipo==='casal'){
-    const req=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-motivacao','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-expectativas','c-ded-p1','c-ded-p2'];
+    const req=['c-p1-nome','c-p1-sobrenome','c-p1-idade','c-p1-tel','c-p1-religiao','c-p1-ecivil','c-p2-nome','c-p2-sobrenome','c-p2-idade','c-p2-tel','c-p2-religiao','c-p2-ecivil','c-tempo','c-filhos','c-estado','c-cidade','c-ansiedade','c-depressao','c-crises','c-terapia','c-conexao','c-ded-p1','c-ded-p2'];
     document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));let hasErr=false;req.forEach(id=>{if(!gv(id)){markErr(id);hasErr=true;}});
     if(hasErr){banner.style.display='block';document.querySelector('.field-error')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
     banner.style.display='none';btn.disabled=true;btn.textContent='Enviando...';
     const conflitos=Array.from(document.querySelectorAll('#c-conflitos input:checked')).map(c=>c.value);
-    const data={p1_nome:nomeCompleto('c-p1-nome','c-p1-sobrenome'),p1_idade:gv('c-p1-idade'),p1_profissao:gv('c-p1-profissao'),p1_telefone:gv('c-p1-tel'),p1_religiao:gv('c-p1-religiao'),p1_ecivil:gv('c-p1-ecivil'),p2_nome:nomeCompleto('c-p2-nome','c-p2-sobrenome'),p2_idade:gv('c-p2-idade'),p2_profissao:gv('c-p2-profissao'),p2_telefone:gv('c-p2-tel'),p2_religiao:gv('c-p2-religiao'),p2_ecivil:gv('c-p2-ecivil'),tempo_juntos:gv('c-tempo'),estado:gv('c-estado'),cidade:gv('c-cidade'),filhos:gv('c-filhos'),motivacao:gv('c-motivacao'),conflitos:JSON.stringify(conflitos),conflito_outro:gv('c-conflito-outro'),ansiedade:gv('c-ansiedade'),depressao:gv('c-depressao'),crises_emocionais:gv('c-crises'),terapia_anterior:gv('c-terapia'),conexao_emocional:gv('c-conexao'),expectativas:gv('c-expectativas'),dedicacao_p1:gv('c-ded-p1'),dedicacao_p2:gv('c-ded-p2'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,therapistId:selectedTherapistId};
+    const data={p1_nome:nomeCompleto('c-p1-nome','c-p1-sobrenome'),p1_idade:gv('c-p1-idade'),p1_profissao:gv('c-p1-profissao'),p1_telefone:gv('c-p1-tel'),p1_religiao:gv('c-p1-religiao'),p1_ecivil:gv('c-p1-ecivil'),p2_nome:nomeCompleto('c-p2-nome','c-p2-sobrenome'),p2_idade:gv('c-p2-idade'),p2_profissao:gv('c-p2-profissao'),p2_telefone:gv('c-p2-tel'),p2_religiao:gv('c-p2-religiao'),p2_ecivil:gv('c-p2-ecivil'),tempo_juntos:gv('c-tempo'),estado:gv('c-estado'),cidade:gv('c-cidade'),filhos:gv('c-filhos'),motivacao:'',conflitos:JSON.stringify(conflitos),conflito_outro:gv('c-conflito-outro'),ansiedade:gv('c-ansiedade'),depressao:gv('c-depressao'),crises_emocionais:gv('c-crises'),terapia_anterior:gv('c-terapia'),conexao_emocional:gv('c-conexao'),expectativas:'',dedicacao_p1:gv('c-ded-p1'),dedicacao_p2:gv('c-ded-p2'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,therapistId:selectedTherapistId};
     if(selectedHorarioLabel)data.horarioPreferido=selectedHorarioLabel;
     const{data:res,error}=await db.from('fichas_casal').insert(data).select().single();
     btn.disabled=false;btn.textContent='Enviar Ficha de Triagem';
