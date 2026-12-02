@@ -559,13 +559,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
         <div class="fg"><label for="a-auxilio">Auxílios governamentais</label><select id="a-auxilio"><option value="">Selecione...</option><option value="Não">Não recebo</option><option value="Bolsa Família">Bolsa Família</option><option value="BPC">BPC/LOAS</option><option value="Outros">Outros auxílios</option></select></div>
       </div>
       </section>
-      <section class="fcard">
-      <h3 class="fst">Motivação e Expectativas</h3>
-      <div class="form-grid one">
-        <div class="fg"><label for="a-motivacao">O que motivou você a buscar ajuda agora?</label><textarea id="a-motivacao" placeholder="Conte o que te trouxe até aqui..."></textarea></div>
-        <div class="fg"><label for="a-expectativa">Quais são suas expectativas para o processo terapêutico?</label><textarea id="a-expectativa" placeholder="O que você espera alcançar?"></textarea></div>
-      </div>
-      </section>
     </div>
 
     <!-- INFANTIL -->
@@ -619,13 +612,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
         <div class="fg"><label for="i-religiao">Religião da família</label><select id="i-religiao"><option value="">Selecione...</option><option>Cristã (Evangélica)</option><option>Cristã (Católica)</option><option>Cristã (outra)</option><option>Espírita</option><option>Sem religião</option><option>Outra</option></select></div>
         <div class="fg"><label for="i-renda">Renda familiar aproximada</label><select id="i-renda"><option value="">Selecione...</option><option>Até 1 salário mínimo</option><option>1 a 2 salários mínimos</option><option>2 a 4 salários mínimos</option><option>Acima de 4 salários mínimos</option></select></div>
         <div class="fg"><label for="i-auxilio">Auxílios governamentais</label><select id="i-auxilio"><option value="">Selecione...</option><option value="Não">Não recebo</option><option value="Bolsa Família">Bolsa Família</option><option value="BPC">BPC/LOAS</option><option value="Outros">Outros auxílios</option></select></div>
-      </div>
-      </section>
-      <section class="fcard">
-      <h3 class="fst">Motivação e Expectativas</h3>
-      <div class="form-grid one">
-        <div class="fg"><label for="i-motivacao">O que motivou a busca por atendimento agora?</label><textarea id="i-motivacao"></textarea></div>
-        <div class="fg"><label for="i-expectativa">Expectativas para o processo terapêutico</label><textarea id="i-expectativa"></textarea></div>
       </div>
       </section>
     </div>
@@ -891,7 +877,7 @@ function maskPhone(el){let v=el.value.replace(/\D/g,'').slice(0,11);if(v.length<
 function maskCPF(el){let v=el.value.replace(/\D/g,'').slice(0,11);v=v.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2');el.value=v;}
 
 // ══ VALIDAÇÃO ══
-function validateForm(tipo){document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));document.querySelectorAll('.field-error-group').forEach(el=>el.classList.remove('field-error-group'));let errors=[];const req=id=>{if(!gv(id)){markErr(id);errors.push(id);}};if(tipo==='adulto'){['a-nome','a-sobrenome','a-nasc','a-cpf','a-tel','a-email','a-sexo','a-ecivil','a-estado','a-cidade','a-queixa','a-terapia','a-med','a-religiao','a-renda','a-auxilio','a-motivacao','a-expectativa'].forEach(req);if(!document.querySelectorAll('#a-sintomas input:checked').length){document.getElementById('a-sintomas').classList.add('field-error-group');errors.push('s');}}else{['i-nome','i-sobrenome','i-nasc','i-sexo','i-escola','i-reside','i-estado','i-cidade','i-resp','i-resp-sobrenome','i-parent','i-tel','i-email','i-queixa','i-hist','i-religiao','i-renda','i-auxilio','i-motivacao','i-expectativa'].forEach(req);if(!document.querySelectorAll('#i-sintomas input:checked').length){document.getElementById('i-sintomas').classList.add('field-error-group');errors.push('s');}}return errors;}
+function validateForm(tipo){document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));document.querySelectorAll('.field-error-group').forEach(el=>el.classList.remove('field-error-group'));let errors=[];const req=id=>{if(!gv(id)){markErr(id);errors.push(id);}};if(tipo==='adulto'){['a-nome','a-sobrenome','a-nasc','a-cpf','a-tel','a-email','a-sexo','a-ecivil','a-estado','a-cidade','a-queixa','a-terapia','a-med','a-religiao','a-renda','a-auxilio'].forEach(req);if(!document.querySelectorAll('#a-sintomas input:checked').length){document.getElementById('a-sintomas').classList.add('field-error-group');errors.push('s');}}else{['i-nome','i-sobrenome','i-nasc','i-sexo','i-escola','i-reside','i-estado','i-cidade','i-resp','i-resp-sobrenome','i-parent','i-tel','i-email','i-queixa','i-hist','i-religiao','i-renda','i-auxilio'].forEach(req);if(!document.querySelectorAll('#i-sintomas input:checked').length){document.getElementById('i-sintomas').classList.add('field-error-group');errors.push('s');}}return errors;}
 function getSintomas(cid){return Array.from(document.querySelectorAll('#'+cid+' input:checked')).map(c=>c.value);}
 
 // ══ SUBMIT ══
@@ -1282,8 +1268,8 @@ async function _enviarFicha(){
   if(errors.length){banner.style.display='block';document.querySelector('.field-error,.field-error-group')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
   banner.style.display='none';btn.disabled=true;btn.textContent='Enviando...';
   let d;
-  if(currentTipo==='adulto'){d={tipo:'Adulto',nome:nomeCompleto('a-nome','a-sobrenome'),nasc:gv('a-nasc'),cpf:gv('a-cpf'),tel:gv('a-tel'),email:gv('a-email'),sexo:gv('a-sexo'),ecivil:gv('a-ecivil'),estado:gv('a-estado'),cidade:gv('a-cidade'),queixa:gv('a-queixa'),terapia:gv('a-terapia'),med:gv('a-med'),sintomas:JSON.stringify(getSintomas('a-sintomas')),religiao:gv('a-religiao'),renda:gv('a-renda'),auxilio:gv('a-auxilio'),motivacao:gv('a-motivacao'),expectativa:gv('a-expectativa'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
-  else{d={tipo:'Infantil',nome:nomeCompleto('i-nome','i-sobrenome'),nasc:gv('i-nasc'),sexo:gv('i-sexo'),escola:gv('i-escola'),reside:gv('i-reside'),estado:gv('i-estado'),cidade:gv('i-cidade'),resp:nomeCompleto('i-resp','i-resp-sobrenome'),parent:gv('i-parent'),tel:gv('i-tel'),email:gv('i-email'),queixa:gv('i-queixa'),hist:gv('i-hist'),sintomas:JSON.stringify(getSintomas('i-sintomas')),religiao:gv('i-religiao'),renda:gv('i-renda'),auxilio:gv('i-auxilio'),motivacao:gv('i-motivacao'),expectativa:gv('i-expectativa'),assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
+  if(currentTipo==='adulto'){d={tipo:'Adulto',nome:nomeCompleto('a-nome','a-sobrenome'),nasc:gv('a-nasc'),cpf:gv('a-cpf'),tel:gv('a-tel'),email:gv('a-email'),sexo:gv('a-sexo'),ecivil:gv('a-ecivil'),estado:gv('a-estado'),cidade:gv('a-cidade'),queixa:gv('a-queixa'),terapia:gv('a-terapia'),med:gv('a-med'),sintomas:JSON.stringify(getSintomas('a-sintomas')),religiao:gv('a-religiao'),renda:gv('a-renda'),auxilio:gv('a-auxilio'),motivacao:'',expectativa:'',assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
+  else{d={tipo:'Infantil',nome:nomeCompleto('i-nome','i-sobrenome'),nasc:gv('i-nasc'),sexo:gv('i-sexo'),escola:gv('i-escola'),reside:gv('i-reside'),estado:gv('i-estado'),cidade:gv('i-cidade'),resp:nomeCompleto('i-resp','i-resp-sobrenome'),parent:gv('i-parent'),tel:gv('i-tel'),email:gv('i-email'),queixa:gv('i-queixa'),hist:gv('i-hist'),sintomas:JSON.stringify(getSintomas('i-sintomas')),religiao:gv('i-religiao'),renda:gv('i-renda'),auxilio:gv('i-auxilio'),motivacao:'',expectativa:'',assinatura_consentimento:gv('consent-signature'),status:'espera',sessoes:0,devolutiva:'',obs:'',devolutivas:{},therapistId:selectedTherapistId,preferenciaT:selectedTherapistNome};}
   if(selectedHorarioLabel)d.horarioPreferido=selectedHorarioLabel;
   const{data:res,error}=await db.from('fichas_triagem').insert(d).select().single();
   btn.disabled=false;btn.textContent='Enviar Ficha de Triagem';
