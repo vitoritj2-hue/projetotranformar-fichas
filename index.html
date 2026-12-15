@@ -206,7 +206,6 @@ body.light .fg input,body.light .fg select,body.light .fg textarea{color-scheme:
 #success-ter-horario{font-size:.86rem;color:#7fe3c8}
 #success-ter-wa{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:50px;background:#25d366;color:#06260f;font-weight:700;text-decoration:none;transition:transform .3s var(--ease)}
 #success-ter-wa:hover{transform:translateY(-2px)}
-#success-ter-fechar{background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff;padding:12px 30px;border-radius:50px;font-size:.88rem;cursor:pointer}
 #success-bar-wrap{width:100%;height:3px;background:#202c52;border-radius:50px;overflow:hidden}
 #success-bar{height:100%;width:0;background:var(--grad);transition:width 2.5s linear}
 #success-redir{font-size:.78rem;color:#9fadcc}
@@ -761,7 +760,6 @@ body.spacing-wide p,body.spacing-wide li{line-height:1.85}
       <span id="success-ter-horario" style="display:none"></span>
       <a id="success-ter-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.600 7.430L3 21l2.07-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Entrar em contato pelo WhatsApp</span></a>
     </div>
-    <button id="success-ter-fechar" type="button" onclick="fecharSuccessOverlay()" style="display:none">Concluir</button>
     <div id="success-bar-wrap"><div id="success-bar"></div></div>
     <span id="success-redir">Redirecionando em instantes...</span>
   </div>
@@ -1312,27 +1310,19 @@ function terapeutaEscolhidoContato(intro){
   }
   return {nome:nome,tel:fmtWhats(temNumero?d:WHATS_SUPORTE),link:link,horario:hor,suporte:!temNumero};
 }
-function fecharSuccessOverlay(){
-  document.getElementById('success-overlay').style.display='none';
-  document.getElementById('success-terapeuta').style.display='none';
-  document.getElementById('success-ter-fechar').style.display='none';
-  document.getElementById('success-bar-wrap').style.display='';
-  document.getElementById('success-redir').style.display='';
-  goHome();
-}
 function showSuccessOverlay(subtitle,ter){const ov=document.getElementById('success-overlay'),sub=document.getElementById('success-subtitle'),bar=document.getElementById('success-bar');if(subtitle)sub.innerHTML=subtitle;
-  const box=document.getElementById('success-terapeuta'),fechar=document.getElementById('success-ter-fechar'),barWrap=document.getElementById('success-bar-wrap'),redir=document.getElementById('success-redir');
+  const box=document.getElementById('success-terapeuta'),barWrap=document.getElementById('success-bar-wrap'),redir=document.getElementById('success-redir');
   if(ter&&ter.link){
-    // Com WhatsApp do terapeuta: a tela fica aberta até o paciente tocar em "Concluir"
+    // Com WhatsApp do terapeuta: a tela fica aberta, sem botão de fechar, para o paciente entrar em contato
     sub.innerHTML='Sua ficha de triagem foi recebida com sucesso.<br>Para agilizar, fale agora com '+(ter.suporte?'o nosso suporte:':'o seu terapeuta:');
     document.getElementById('success-ter-nome').textContent=ter.nome;
     document.getElementById('success-ter-tel').textContent=(ter.suporte?'Suporte: ':'')+ter.tel;
     const eh=document.getElementById('success-ter-horario');if(ter.horario){eh.textContent='🗓 Horário escolhido: '+ter.horario;eh.style.display='block';}else{eh.style.display='none';}
     const wa=document.getElementById('success-ter-wa');wa.href=ter.link;wa.lastChild.textContent=ter.suporte?'Falar com o suporte no WhatsApp':'Entrar em contato pelo WhatsApp';
-    box.style.display='flex';fechar.style.display='inline-block';barWrap.style.display='none';redir.style.display='none';
+    box.style.display='flex';barWrap.style.display='none';redir.style.display='none';
     ov.style.display='flex';return;
   }
-  box.style.display='none';fechar.style.display='none';barWrap.style.display='';redir.style.display='';
+  box.style.display='none';barWrap.style.display='';redir.style.display='';
   if(ter&&ter.horario){const d=document.createElement('div');d.style.cssText='margin-top:10px;color:#7fe3c8';d.textContent='🗓 Horário escolhido: '+ter.horario;sub.appendChild(d);}
   ov.style.display='flex';requestAnimationFrame(()=>{bar.style.width='100%';});setTimeout(()=>{ov.style.display='none';bar.style.width='0%';bar.style.transition='none';requestAnimationFrame(()=>{bar.style.transition='width 2.5s linear';});goHome();},2800);}
 
