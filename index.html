@@ -1001,7 +1001,7 @@ function criarCardTerapeuta(t){
   div.onclick=()=>selecionarTerapeutaCard(t.id,nomeExibido);
   div.innerHTML='<div class="et-photo-wrap">'+foto+'</div>'
     +'<div class="et-card-body">'
-    +'<div class="et-info"><h4>'+(t.iconeAbordagem?t.iconeAbordagem+' ':'')+nomeExibido+'</h4><p>'+(t.esp||t.formacao||'Terapeuta')+'</p></div>'
+    +'<div class="et-info"><h4>'+(t.iconeAbordagem?t.iconeAbordagem+' ':'')+nomeExibido+'</h4><p>'+(t.formacao||t.esp||'Terapeuta')+'</p></div>'
     +(t.bio?'<div class="et-bio">'+t.bio+'</div><button class="et-bio-toggle" style="display:none">Ver mais</button>':'')
     +(tags?'<div class="et-tags">'+tags+'</div>':'')
     +'<button class="et-choose-btn">Escolher este terapeuta ›</button>'
