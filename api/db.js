@@ -78,7 +78,7 @@ const PUBLIC_TERAPEUTA_COLS_LIST = [
   'id','nome','nomeExibicao','esp','nivel','foto','bio','experiencia','modalidade','formacao','pos',
   'especialidades','customEspecialidades','categorias','subcategorias','bloqueado',
   'disponibilidade','disp_hora_inicio','disp_hora_fim','disp_obs','corCard','corCard2','iconeAbordagem',
-  'whatsapp', // exibido ao paciente depois que ele escolhe o terapeuta (botão "Entrar em contato")
+  'whatsapp','portfolio', // links públicos exibidos no cartão do terapeuta
 ];
 // Só seleciona colunas que existem de fato (ex.: "whatsapp" só passa a existir quando
 // algum terapeuta salva o perfil pela primeira vez). Evita erro 500 na lista de terapeutas.
@@ -88,6 +88,7 @@ async function publicTerapeutaCols() {
   let cols = _colsCache.cols && now - _colsCache.t < 60000 ? _colsCache.cols : null;
   if (!cols) {
     try {
+      await sql(`ALTER TABLE public."terapeutas" ADD COLUMN IF NOT EXISTS portfolio TEXT`);
       const r = await sql(`SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'terapeutas'`);
       const existentes = new Set(r.map(x => x.column_name));
       cols = PUBLIC_TERAPEUTA_COLS_LIST.filter(c => existentes.has(c));
