@@ -262,6 +262,8 @@ body.light .fg input,body.light .fg select,body.light .fg textarea{color-scheme:
 .et-tag{background:rgba(45,212,170,.1);color:var(--teal);border-radius:50px;padding:3px 10px;font-size:.7rem;font-weight:500;border:1px solid rgba(45,212,170,.22)}
 .et-choose-btn{min-height:42px;background:linear-gradient(135deg,var(--tc,#5b9cf6),var(--tc2,#2dd4aa));color:#070d1a;border:1px solid transparent;padding:9px 10px;border-radius:50px;font-size:.83rem;font-weight:600;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .2s;margin-top:auto}
 .et-choose-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(45,212,170,.26)}
+.et-portfolio-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 14px;border-radius:50px;border:1px solid var(--border2);background:var(--bg3);color:var(--blue);font-size:.8rem;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.et-portfolio-btn:hover{background:rgba(91,156,246,.12);border-color:var(--blue);transform:translateY(-1px)}
 .et-loading,.et-empty{grid-column:1/-1;text-align:center;padding:40px 24px;color:var(--text2);font-size:.9rem}
 .et-sec-title{grid-column:1/-1;font-size:.98rem;font-weight:700;margin:10px 4px 0;padding-top:8px;border-top:1px solid var(--border)}
 
@@ -1006,6 +1008,22 @@ function criarCardTerapeuta(t){
     +(tags?'<div class="et-tags">'+tags+'</div>':'')
     +'<button class="et-choose-btn">Escolher este terapeuta ›</button>'
     +'</div>';
+  const portfolioUrl=String(t.portfolio||'').trim();
+  if(portfolioUrl){
+    try{
+      const parsedPortfolio=new URL(portfolioUrl);
+      if(['http:','https:'].includes(parsedPortfolio.protocol)){
+        const portfolioBtn=document.createElement('a');
+        portfolioBtn.className='et-portfolio-btn';
+        portfolioBtn.textContent='Portfólio ↗';
+        portfolioBtn.href=parsedPortfolio.href;
+        portfolioBtn.target='_blank';
+        portfolioBtn.rel='noopener noreferrer';
+        portfolioBtn.addEventListener('click',e=>e.stopPropagation());
+        div.querySelector('.et-card-body').insertBefore(portfolioBtn,div.querySelector('.et-choose-btn'));
+      }
+    }catch(e){/* URL inválida: não exibe o botão */}
+  }
   div.querySelector('.et-choose-btn').onclick=(e)=>{e.stopPropagation();confirmarEscolhaTerapeuta(t.id,nomeExibido);};
   const toggleBtn=div.querySelector('.et-bio-toggle');
   if(toggleBtn){
